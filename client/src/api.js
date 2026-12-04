@@ -39,9 +39,11 @@ async function parseApiResponse(res) {
     } catch {
       if (!res.ok) {
         throw new Error(
-          res.status === 502 || res.status === 504
-            ? 'No se pudo conectar con la API. En local ejecutá: npx vercel dev --listen 3001 (con DATABASE_URL en .env)'
-            : `Respuesta inválida del servidor (${res.status})`,
+          res.status === 404
+            ? 'La API no está disponible en este dominio (404). En Vercel: dominio en el proyecto correcto, Root Directory en la raíz del repo (no solo client). Ver DOMINIO-DONWEB.md.'
+            : res.status === 502 || res.status === 504
+              ? 'No se pudo conectar con la API. En local ejecutá: npx vercel dev --listen 3001 (con DATABASE_URL en .env)'
+              : `Respuesta inválida del servidor (${res.status})`,
         );
       }
     }

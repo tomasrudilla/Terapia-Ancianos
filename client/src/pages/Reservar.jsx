@@ -78,7 +78,9 @@ export function Reservar() {
       console.error(err);
       setAlert({
         type: 'error',
-        msg: 'No se pudo cargar el calendario. ¿Está la API en marcha? (vercel dev en local o deploy en producción)',
+        msg:
+          err.message ||
+          'No se pudo cargar el calendario. Revisá Vercel (dominio + Root Directory) o en local: npm run dev:local con DATABASE_URL.',
       });
     });
   }, [loadMonth]);
