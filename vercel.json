@@ -1,6 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "installCommand": "npm install && if [ -f client/package.json ]; then npm install --prefix client && node scripts/sync-api-to-root.js; fi",
+  "installCommand": "npm install && npm run sync:api --if-present && if [ -f client/package.json ]; then npm install --prefix client; elif [ -f scripts/sync-api-to-root.js ]; then node scripts/sync-api-to-root.js; fi",
   "devCommand": "if [ -f client/package.json ]; then npm run dev --prefix client; else npm run dev; fi",
   "buildCommand": "if [ -f client/package.json ]; then npm run build --prefix client && rm -rf dist && cp -R client/dist dist; else npm run build; fi",
   "outputDirectory": "dist",
