@@ -16,7 +16,7 @@ async function resolveApiOrigin() {
   apiOriginPromise = (async () => {
     try {
       const res = await fetchWithTimeout('/api/slots?month=2099-01');
-      if (res.status !== 404) return '';
+      if (res.ok) return '';
     } catch {
       /* same-origin API no disponible */
     }
