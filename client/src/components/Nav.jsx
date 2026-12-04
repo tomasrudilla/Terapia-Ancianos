@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { getAdminToken } from '../api';
 import { homeSectionFromHash, scrollToHomeSection } from '../lib/scrollToSection';
@@ -13,6 +13,7 @@ const HOME_SECTION_LINKS = [
 export function Nav() {
   const [open, setOpen] = useState(false);
   const [inicioOpen, setInicioOpen] = useState(false);
+  const headerRef = useRef(null);
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -48,7 +49,51 @@ export function Nav() {
 
   useEffect(() => {
     document.body.classList.toggle('nav-open', open);
-    return () => document.body.classList.remove('nav-open');
+
+    if (open) {
+      const scrollY = window.scrollY;
+      document.body.dataset.navScrollY = String(scrollY);
+      document.body.style.position = 'fixed';
+      document.body.style.top = `-${scrollY}px`;
+      document.body.style.left = '0';
+      document.body.style.right = '0';
+      document.body.style.width = '100%';
+    } else {
+      const scrollY = Number(document.body.dataset.navScrollY || '0');
+      document.body.style.position = '';
+      document.body.style.top = '';
+      document.body.style.left = '';
+      document.body.style.right = '';
+      document.body.style.width = '';
+      delete document.body.dataset.navScrollY;
+      window.scrollTo(0, scrollY);
+    }
+
+    return () => {
+      document.body.classList.remove('nav-open');
+      document.body.style.position = '';
+      document.body.style.top = '';
+      document.body.style.left = '';
+      document.body.style.right = '';
+      document.body.style.width = '';
+    };
+  }, [open]);
+
+  useEffect(() => {
+    const syncMenuTop = () => {
+      const el = headerRef.current;
+      if (!el) return;
+      const bottom = el.getBoundingClientRect().bottom;
+      document.documentElement.style.setProperty('--nav-menu-top', `${bottom}px`);
+    };
+
+    if (open) {
+      syncMenuTop();
+      window.addEventListener('resize', syncMenuTop);
+      return () => window.removeEventListener('resize', syncMenuTop);
+    }
+    syncMenuTop();
+    return undefined;
   }, [open]);
 
   useEffect(() => {
@@ -73,7 +118,7 @@ export function Nav() {
   const portadaActive = isHome && hashSection === 'portada';
 
   return (
-    <header className="site-header">
+    <header className="site-header" ref={headerRef}>
       <div className="container header-inner">
         <div className="header-brand">
           <Link to={adminPath} className="nav-admin-entry" aria-label="Panel administrador" title="Administración">
@@ -159,7 +204,7 @@ export function Nav() {
                   `btn btn-small${pageKey === 'eventos' ? ' btn-nav-alt' : ''}${pageKey === 'reservar' ? ' is-active' : ''}`
                 }
               >
-                Reservar sesión individual
+                Reservar sesión individual online
               </NavLink>
               <NavLink
                 to="/eventos"

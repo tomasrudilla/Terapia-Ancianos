@@ -14,7 +14,7 @@ export function Home() {
             </p>
             <div className="hero-actions">
               <Link to="/reservar" className="btn btn-primary">
-                Reservar sesión individual
+                Reservar sesión individual online
               </Link>
               <Link to="/eventos" className="btn btn-secondary">
                 Votar eventos grupales
