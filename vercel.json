@@ -4,5 +4,8 @@
   "devCommand": "if [ -f client/package.json ]; then npm run dev --prefix client; else npm run dev; fi",
   "buildCommand": "if [ -f client/package.json ]; then npm run build --prefix client && rm -rf dist && cp -R client/dist dist; else npm run build; fi",
   "outputDirectory": "dist",
-  "rewrites": [{ "source": "/((?!api/).*)", "destination": "/index.html" }]
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "/api/:path*" },
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
+  ]
 }
