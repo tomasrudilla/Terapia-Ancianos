@@ -8,6 +8,7 @@ client/node_modules/
 .env.*.local
 
 # Build
+dist/
 client/dist/
 
 # Local / demo
