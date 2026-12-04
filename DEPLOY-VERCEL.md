@@ -30,8 +30,9 @@ git push -u origin main
 ## 3. Vercel
 
 1. Importar repo en [vercel.com](https://vercel.com).
-2. Framework: **Other** (usa `vercel.json`).
-3. Variables de entorno:
+2. Framework: **Other** (usa `vercel.json`). **Root Directory:** raíz del repo (no `client`).
+3. **Node.js 22** (el proyecto declara `engines.node` en `package.json`; Vite 8 no compila en Node 18).
+4. Variables de entorno:
 
 | Variable | Valor |
 |----------|--------|
@@ -46,7 +47,7 @@ git push -u origin main
 | `MAIL_FROM` | Opcional: `Gerontología y Familia <tu@gmail.com>` |
 | `BOOKING_NOTIFY_EMAIL` | Aviso de nueva reserva (p. ej. `tomasrudilla@gmail.com`) |
 
-4. **Deploy**.
+5. **Deploy**.
 
 URLs:
 - Sitio: `/`

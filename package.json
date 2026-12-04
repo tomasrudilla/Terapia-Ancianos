@@ -2,6 +2,9 @@
   "name": "terapia-ancianos",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "dev": "npm run dev --prefix client",
     "dev:local": "npx vercel dev --listen 3001",
