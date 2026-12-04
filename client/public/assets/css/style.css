@@ -73,7 +73,7 @@ a:hover {
 .site-header {
   position: sticky;
   top: 0;
-  z-index: 100;
+  z-index: 300;
   background: rgba(247, 244, 239, 0.85);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
@@ -357,6 +357,17 @@ a:hover {
   height: 2px;
   background: var(--text);
   border-radius: 2px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.nav-mobile-root {
+  display: none;
+}
+
+.nav-mobile-backdrop {
+  margin: 0;
+  padding: 0;
+  border: none;
 }
 
 /* Buttons */
@@ -2481,6 +2492,18 @@ table.data-table th {
 
   body.nav-open {
     overflow: hidden;
+    touch-action: none;
+    overscroll-behavior: none;
+  }
+
+  /* Con body en position:fixed el sticky deja de aplicar; el header queda fijo y clickeable */
+  body.nav-open .site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 301;
   }
 
   .container {
@@ -3168,29 +3191,46 @@ table.data-table th {
 
   .main-nav {
     display: none;
-    position: fixed;
-    top: var(--nav-menu-top, 4rem);
-    left: 0;
-    right: 0;
-    z-index: 99;
-    flex-direction: column;
-    align-items: stretch;
-    background: var(--surface);
-    padding: 1rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom, 0));
-    border-bottom: 1px solid var(--border);
-    gap: 1rem;
-    max-height: calc(100dvh - var(--nav-menu-top, 4rem));
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
-    box-shadow: 0 12px 40px rgba(44, 51, 48, 0.12);
-  }
-
-  .main-nav.open {
-    display: flex;
   }
 
   .nav-desktop-only {
     display: none;
+  }
+
+  .nav-mobile-root {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 250;
+    pointer-events: none;
+  }
+
+  .nav-mobile-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: auto;
+    background: rgba(44, 51, 48, 0.32);
+    cursor: default;
+  }
+
+  .nav-mobile-drawer {
+    position: absolute;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    width: 100%;
+    height: auto;
+    max-height: min(85dvh, calc(100dvh - var(--nav-drawer-top, 4rem)));
+    pointer-events: auto;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    background: var(--surface);
+    padding: 1rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom, 0));
+    border-bottom: 1px solid var(--border);
+    border-radius: 0 0 var(--radius) var(--radius);
+    box-shadow: 0 16px 40px rgba(44, 51, 48, 0.14);
   }
 
   .nav-mobile-menu {
@@ -3198,6 +3238,11 @@ table.data-table th {
     flex-direction: column;
     width: 100%;
     gap: 0.5rem;
+  }
+
+  .nav-toggle {
+    position: relative;
+    z-index: 1;
   }
 
   .nav-mobile-item {
@@ -3227,10 +3272,24 @@ table.data-table th {
   }
 
   .nav-mobile-cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     min-height: 50px;
     padding: 0.85rem 1rem;
     font-size: 0.92rem;
+    font-weight: 500;
     border-radius: 14px;
+    background: var(--accent);
+    color: #fff !important;
+    border: none;
+    text-align: center;
+  }
+
+  .nav-mobile-cta.btn-nav-alt {
+    background: var(--surface);
+    color: var(--accent-dark) !important;
+    border: 1px solid var(--accent-soft);
   }
 
   .nav-mobile-cta.btn-nav-alt.is-active {
@@ -3245,6 +3304,18 @@ table.data-table th {
     min-height: 44px;
     align-items: center;
     justify-content: center;
+  }
+
+  .nav-toggle.is-active span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .nav-toggle.is-active span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .nav-toggle.is-active span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
   }
 
   .header-inner {
