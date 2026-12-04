@@ -6,6 +6,8 @@
     "node": "22.x"
   },
   "scripts": {
+    "sync:api": "node scripts/sync-api-to-root.js",
+    "postinstall": "node scripts/sync-api-to-root.js",
     "dev": "npm run dev --prefix client",
     "dev:local": "npx vercel dev --listen 3001",
     "dev:client": "npm run dev --prefix client",

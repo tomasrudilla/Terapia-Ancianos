@@ -10,8 +10,6 @@ client/node_modules/
 # Build
 dist/
 client/dist/
-client/api/
-client/lib/
 
 # Local / demo
 data/*.db

@@ -1,5 +1,34 @@
 const ADMIN_KEY = 'espacio_calma_admin_token';
 const API_TIMEOUT_MS = 12_000;
+const API_FALLBACK_ORIGIN = (
+  import.meta.env.VITE_API_ORIGIN || 'https://terapia-ancianos-iota.vercel.app'
+).replace(/\/$/, '');
+
+let apiOriginPromise;
+
+async function resolveApiOrigin() {
+  if (typeof window === 'undefined') return '';
+  const forced = import.meta.env.VITE_API_ORIGIN;
+  if (forced) return forced.replace(/\/$/, '');
+
+  if (apiOriginPromise) return apiOriginPromise;
+
+  apiOriginPromise = (async () => {
+    try {
+      const res = await fetchWithTimeout('/api/slots?month=2099-01');
+      if (res.status !== 404) return '';
+    } catch {
+      /* same-origin API no disponible */
+    }
+    return API_FALLBACK_ORIGIN;
+  })();
+
+  return apiOriginPromise;
+}
+
+function apiUrl(path) {
+  return resolveApiOrigin().then((origin) => (origin ? `${origin}${path}` : path));
+}
 
 async function fetchWithTimeout(url, options = {}) {
   const controller = new AbortController();
@@ -40,7 +69,7 @@ async function parseApiResponse(res) {
       if (!res.ok) {
         throw new Error(
           res.status === 404
-            ? 'La API no está disponible en este dominio (404). En Vercel: dominio en el proyecto correcto, Root Directory en la raíz del repo (no solo client). Ver DOMINIO-DONWEB.md.'
+            ? 'La API no está disponible en este dominio. Estamos usando el servidor de respaldo; si persiste, revisá DOMINIO-DONWEB.md.'
             : res.status === 502 || res.status === 504
               ? 'No se pudo conectar con la API. En local ejecutá: npx vercel dev --listen 3001 (con DATABASE_URL en .env)'
               : `Respuesta inválida del servidor (${res.status})`,
@@ -55,9 +84,10 @@ async function parseApiResponse(res) {
 }
 
 export async function apiGet(path) {
+  const url = await apiUrl(path);
   let res;
   try {
-    res = await fetchWithTimeout(path);
+    res = await fetchWithTimeout(url);
   } catch {
     throw new Error(
       'No hay conexión con la API. En local: npx vercel dev --listen 3001 y DATABASE_URL en .env',
@@ -68,9 +98,10 @@ export async function apiGet(path) {
 
 export async function apiGetAdmin(path) {
   const token = getAdminToken();
+  const url = await apiUrl(path);
   let res;
   try {
-    res = await fetchWithTimeout(path, {
+    res = await fetchWithTimeout(url, {
       headers: token ? { Authorization: `Bearer ${token}` } : {},
     });
   } catch {
@@ -87,9 +118,10 @@ export async function apiPost(path, body, admin = false) {
     const token = getAdminToken();
     if (token) headers.Authorization = `Bearer ${token}`;
   }
+  const url = await apiUrl(path);
   let res;
   try {
-    res = await fetchWithTimeout(path, { method: 'POST', headers, body: JSON.stringify(body) });
+    res = await fetchWithTimeout(url, { method: 'POST', headers, body: JSON.stringify(body) });
   } catch {
     throw new Error(
       'No hay conexión con la API. En local: npx vercel dev --listen 3001 y DATABASE_URL en .env',
@@ -100,7 +132,8 @@ export async function apiPost(path, body, admin = false) {
 
 export async function apiDelete(path, body) {
   const token = getAdminToken();
-  const res = await fetch(path, {
+  const url = await apiUrl(path);
+  const res = await fetchWithTimeout(url, {
     method: 'DELETE',
     headers: {
       'Content-Type': 'application/json',

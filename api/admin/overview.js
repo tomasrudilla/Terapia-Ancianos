@@ -1,9 +1,10 @@
 import { withDb } from '../../lib/db.js';
 import { verifyAdmin } from '../../lib/auth.js';
-import { json } from '../../lib/http.js';
+import { json, prepareApi } from '../../lib/http.js';
 import { todayISOInTimezone } from '../../lib/dates.js';
 
 export default async function handler(req, res) {
+  if (prepareApi(req, res)) return;
   if (!(await verifyAdmin(req))) return json(res, 401, { error: 'No autorizado' });
   if (req.method !== 'GET') return json(res, 405, { error: 'Método no permitido' });
 

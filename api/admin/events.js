@@ -1,10 +1,11 @@
 import { withDb } from '../../lib/db.js';
 import { verifyAdmin } from '../../lib/auth.js';
-import { json, readJson } from '../../lib/http.js';
+import { json, readJson, prepareApi } from '../../lib/http.js';
 import { enrichEventAdmin } from '../../lib/events.js';
 import { timeToMinutes } from '../../lib/availability.js';
 
 export default async function handler(req, res) {
+  if (prepareApi(req, res)) return;
   if (!(await verifyAdmin(req))) return json(res, 401, { error: 'No autorizado' });
 
   try {

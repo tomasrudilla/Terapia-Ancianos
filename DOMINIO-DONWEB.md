@@ -14,6 +14,8 @@ En el navegador o terminal:
 
 Si `.vercel.app` va bien y el dominio propio devuelve **404** en `/api` o `/reservar`, el dominio **no está en el mismo deploy** que la API.
 
+**Mientras tanto:** el sitio intenta usar la API del proyecto `*.vercel.app` (con CORS). Deberían funcionar reservas y calendario en el dominio propio tras un deploy reciente. La solución definitiva sigue siendo un solo proyecto Vercel con raíz correcta (abajo).
+
 ---
 
 ## 1. Un solo proyecto en Vercel
