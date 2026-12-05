@@ -36,7 +36,7 @@ export function Nav() {
             Eventos grupales
           </NavLink>
           <NavLink to="/reservar" className="gf-btn gf-btn-primary gf-nav-cta">
-            Reservar sesión
+            Reservar sesión individual
           </NavLink>
         </nav>
       </div>

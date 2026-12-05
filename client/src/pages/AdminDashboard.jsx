@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, Navigate } from 'react-router-dom';
 import { MonthCalendar } from '../components/MonthCalendar';
+import { AdminNotifications } from '../components/AdminNotifications';
 import { apiDelete, apiGetAdmin, apiPost, clearAdminToken, getAdminToken } from '../api';
 import { todayISOInTimezone } from '../lib/dates';
 
@@ -38,6 +39,7 @@ const TABS = [
   { id: 'bookings', label: 'Reservas individuales online' },
   { id: 'event-reservations', label: 'Votos eventos' },
   { id: 'blocks', label: 'Bloqueos' },
+  { id: 'notifications', label: 'Notificaciones y app' },
 ];
 
 function AdminMobileNav({ tab, open, onToggle, onSelect }) {
@@ -424,12 +426,18 @@ export function AdminDashboard() {
     ));
 
   return (
-    <div className="admin-body">
+    <div className="admin-body gf-site gf-admin">
       <header className="admin-header">
         <div className="container admin-header-inner">
-          <Link to="/" className="logo admin-header-logo" title="Ir al sitio web">
-            <span className="logo-mark" />
-            <span>Gerontología y Familia</span>
+          <Link to="/" className="gf-brand admin-header-logo" title="Ir al sitio web">
+            <img
+              src="/assets/img/logo-gerontologia.png"
+              alt=""
+              className="gf-brand-logo"
+              width={64}
+              height={64}
+            />
+            <span className="gf-brand-name">Gerontología y Familia</span>
           </Link>
           <div className="admin-header-toolbar">
             <div className="admin-header-identity">
@@ -709,6 +717,8 @@ export function AdminDashboard() {
               </form>
             </div>
           )}
+
+          {tab === 'notifications' && <AdminNotifications onMessage={setMsg} />}
 
           {tab === 'blocks' && (
             <div className="admin-card">

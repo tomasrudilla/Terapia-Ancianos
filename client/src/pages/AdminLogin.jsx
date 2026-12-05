@@ -21,9 +21,16 @@ export function AdminLogin() {
   };
 
   return (
-    <div className="admin-body">
+    <div className="admin-body gf-site gf-admin">
       <div className="login-page">
         <div className="login-card">
+          <img
+            src="/assets/img/logo-gerontologia.png"
+            alt=""
+            className="login-logo"
+            width={96}
+            height={96}
+          />
           <p className="admin-badge">Panel administrador</p>
           <h1>Gerontología y Familia</h1>
           <p className="subtitle">Reservas individuales, eventos grupales y bloqueos de agenda</p>
@@ -41,7 +48,7 @@ export function AdminLogin() {
               Ingresar
             </button>
           </form>
-          <p style={{ textAlign: 'center', marginTop: '1.5rem', fontSize: '0.85rem', color: 'var(--text-muted)' }}>
+          <p className="login-back">
             <Link to="/">← Volver al sitio</Link>
           </p>
         </div>

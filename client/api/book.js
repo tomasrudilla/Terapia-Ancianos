@@ -2,6 +2,7 @@ import { withDb } from '../lib/db.js';
 import { json, readJson, prepareApi } from '../lib/http.js';
 import { getAvailability } from '../lib/availability.js';
 import { sendBookingConfirmationEmails } from '../lib/mail.js';
+import { formatDayES, notifyAdmin } from '../lib/push.js';
 
 export default async function handler(req, res) {
   if (prepareApi(req, res)) return;
@@ -59,6 +60,13 @@ export default async function handler(req, res) {
       if (!mailResult.ok) {
         console.error('[book] email skipped:', mailResult.reason);
       }
+
+      await notifyAdmin(sql, {
+        title: 'Nueva reserva de sesión individual',
+        body: `${client_name} · ${formatDayES(date)} · ${time} h`,
+        url: '/admin',
+        tag: `booking-${date}-${time}`,
+      });
 
       json(res, 200, {
         ok: true,

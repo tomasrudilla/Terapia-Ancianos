@@ -2,6 +2,7 @@ import { withDb } from '../lib/db.js';
 import { json, readJson, prepareApi } from '../lib/http.js';
 import { addEventVote } from '../lib/events.js';
 import { sendEventVoteEmails } from '../lib/mail.js';
+import { notifyAdmin } from '../lib/push.js';
 
 export default async function handler(req, res) {
   if (prepareApi(req, res)) return;
@@ -36,6 +37,16 @@ export default async function handler(req, res) {
     } catch (mailErr) {
       console.error('[event-vote] email', mailErr);
     }
+
+    const votes = result.vote_count;
+    await withDb((sql) =>
+      notifyAdmin(sql, {
+        title: 'Nuevo voto en un evento grupal',
+        body: `${voter_name} votó «${result.event.title}» · ${votes} ${votes === 1 ? 'voto' : 'votos'}`,
+        url: '/admin',
+        tag: `vote-${event_id}`,
+      }),
+    );
 
     return json(res, 200, {
       ok: true,

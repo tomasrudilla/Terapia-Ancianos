@@ -1368,3 +1368,801 @@ body:has(.gf-site) {
     transition: none !important;
   }
 }
+
+/* ==========================================================================
+   Panel de administración (misma paleta y tipografías que el sitio)
+   ========================================================================== */
+
+.gf-admin {
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.gf-admin.admin-body .container {
+  width: min(100% - 2 * var(--gutter), 1400px);
+}
+
+/* Encabezado */
+
+.gf-admin .admin-header {
+  background: var(--c-bg);
+  border-bottom: 1px solid var(--c-line);
+  box-shadow: none;
+  padding: 0;
+}
+
+.gf-admin .admin-header-inner {
+  padding-block: 16px;
+}
+
+.gf-admin .admin-header-logo {
+  margin-left: 0;
+  text-decoration: none;
+  color: var(--c-text) !important;
+}
+
+.gf-admin .admin-header-identity {
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+  box-shadow: none;
+  padding: 6px 18px 6px 6px;
+}
+
+.gf-admin .admin-header-avatar {
+  width: 44px;
+  height: 44px;
+  background: var(--c-accent-1);
+  color: var(--c-text);
+  font-family: var(--font-title);
+  font-size: 24px;
+}
+
+.gf-admin .admin-header-role {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--c-eyebrow);
+}
+
+.gf-admin .admin-header-name {
+  font-size: 17px;
+  color: var(--c-text);
+}
+
+/* Estructura */
+
+.gf-admin .admin-layout {
+  grid-template-columns: minmax(230px, 280px) minmax(0, 1fr);
+  gap: 28px 32px;
+  padding: 40px 0 80px;
+}
+
+.gf-admin .admin-sidebar {
+  position: sticky;
+  top: 24px;
+  background: var(--c-surface);
+  border: none;
+  border-radius: var(--radius-card);
+  padding: 14px;
+}
+
+.gf-admin .admin-sidebar nav {
+  gap: 6px;
+}
+
+.gf-admin .admin-sidebar button.tab-btn {
+  min-height: 56px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  font-family: var(--font-text);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--c-text-2);
+}
+
+.gf-admin .admin-sidebar button.tab-btn:hover {
+  background: var(--c-band);
+  color: var(--c-text);
+}
+
+.gf-admin .admin-sidebar button.tab-btn.active {
+  background: var(--c-primary);
+  color: var(--c-on-primary);
+}
+
+.gf-admin .admin-main {
+  gap: 24px;
+}
+
+.gf-admin .admin-card {
+  background: var(--c-surface);
+  border: none;
+  border-radius: var(--radius-card);
+  padding: clamp(24px, 3vw, 40px);
+}
+
+.gf-admin .admin-card h2 {
+  font-family: var(--font-title);
+  font-weight: 600;
+  font-size: clamp(34px, 3vw, 44px);
+  line-height: 1.05;
+  margin: 0 0 10px;
+}
+
+.gf-admin .admin-lead {
+  margin: 0 0 28px;
+  max-width: 46em;
+  font-size: 18px;
+  color: var(--c-text-2);
+}
+
+.gf-admin .admin-subtitle::first-letter {
+  text-transform: uppercase;
+}
+
+.gf-admin .admin-subtitle {
+  font-family: var(--font-title);
+  font-weight: 600;
+  font-size: 30px;
+  line-height: 1.1;
+  margin: 0 0 16px;
+}
+
+.gf-admin .admin-loading,
+.gf-admin .admin-empty-inline,
+.gf-admin .admin-empty {
+  font-size: 17px;
+  color: var(--c-text-2);
+}
+
+.gf-admin .admin-muted {
+  font-size: 15px;
+  color: var(--c-text-2);
+}
+
+/* Botones */
+
+.gf-admin .btn {
+  min-height: 52px;
+  padding: 0 26px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  box-shadow: none;
+  font-family: var(--font-text);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  transform: none;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s, filter 0.2s;
+}
+
+.gf-admin .btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.gf-admin .btn-primary,
+.gf-admin .btn-small {
+  background: var(--c-primary);
+  color: var(--c-on-primary) !important;
+}
+
+.gf-admin .btn-primary:hover:not(:disabled),
+.gf-admin .btn-small:hover {
+  background: var(--c-primary);
+  filter: brightness(0.9);
+}
+
+.gf-admin .btn-secondary {
+  background: transparent;
+  border-color: var(--c-text);
+  color: var(--c-text) !important;
+}
+
+.gf-admin .btn-secondary:hover:not(:disabled) {
+  background: var(--c-text);
+  color: var(--c-bg) !important;
+}
+
+.gf-admin .btn-ghost {
+  background: var(--c-band);
+  border-color: transparent;
+  color: var(--c-text);
+}
+
+.gf-admin .btn-ghost:hover {
+  filter: brightness(0.95);
+}
+
+.gf-admin .btn-danger {
+  background: #f8e1dc;
+  color: #8a2b1f;
+}
+
+.gf-admin .btn-danger:hover {
+  background: #b4483a;
+  color: #fff;
+}
+
+.gf-admin .btn-icon {
+  min-height: 46px;
+  padding: 0 20px;
+  font-size: 16px;
+}
+
+.gf-admin .btn-small,
+.gf-admin .admin-btn-logout {
+  min-height: 46px;
+  padding: 0 22px;
+  font-size: 16px;
+}
+
+.gf-admin .admin-btn-logout {
+  background: transparent;
+  border-color: var(--c-line);
+  color: var(--c-text) !important;
+}
+
+.gf-admin .admin-btn-logout:hover {
+  background: var(--c-band);
+  filter: none;
+}
+
+.gf-admin .actions-inline {
+  gap: 10px;
+}
+
+/* Formularios */
+
+.gf-admin .admin-form-section {
+  margin-bottom: 32px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--c-line);
+}
+
+.gf-admin .form-row {
+  gap: 20px;
+}
+
+.gf-admin .form-group {
+  margin-bottom: 20px;
+}
+
+.gf-admin .form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--c-text);
+}
+
+.gf-admin .form-group input,
+.gf-admin .form-group textarea,
+.gf-admin .form-group select {
+  width: 100%;
+  min-height: 56px;
+  padding: 12px 18px;
+  border: 2px solid var(--c-line);
+  border-radius: var(--radius-field);
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--font-text);
+  font-size: 18px;
+  box-shadow: none;
+}
+
+.gf-admin .form-group textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.gf-admin .form-group input:focus,
+.gf-admin .form-group textarea:focus,
+.gf-admin .form-group select:focus {
+  outline: none;
+  border-color: var(--c-primary);
+  box-shadow: 0 0 0 3px var(--c-accent-1);
+}
+
+.gf-admin .admin-check-wrap {
+  display: flex;
+  align-items: flex-end;
+}
+
+.gf-admin .admin-check,
+.gf-admin .admin-check-wrap .admin-check {
+  gap: 12px;
+  min-height: 56px;
+  margin: 0;
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--c-text);
+}
+
+.gf-admin .admin-check input {
+  width: 24px;
+  height: 24px;
+  min-height: 0;
+  accent-color: var(--c-primary);
+}
+
+/* Avisos */
+
+.gf-admin .alert {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding: 16px 20px;
+  border-radius: var(--radius-field);
+  border: 2px solid transparent;
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.gf-admin .alert-success {
+  background: var(--c-accent-1);
+  border-color: var(--c-primary);
+  color: var(--c-text);
+}
+
+.gf-admin .alert-error {
+  background: #f8e1dc;
+  border-color: #b4483a;
+  color: #5b1d15;
+}
+
+.gf-admin .admin-alert-dismiss {
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 26px;
+  opacity: 0.8;
+}
+
+/* Calendario y detalle del día */
+
+.gf-admin .admin-calendar-layout {
+  grid-template-columns: minmax(320px, 440px) minmax(0, 1fr);
+  gap: 32px;
+}
+
+.gf-admin .admin-calendar-panel {
+  top: 24px;
+  padding: 22px;
+  border: none;
+  border-radius: 28px;
+  background: var(--c-bg);
+  box-shadow: none;
+}
+
+.gf-admin .calendar-header h2 {
+  font-size: 30px;
+}
+
+.gf-admin .calendar-nav button {
+  width: 52px;
+  height: 52px;
+  font-size: 26px;
+}
+
+.gf-admin .calendar-weekdays {
+  font-size: 15px;
+}
+
+.gf-admin .cal-day {
+  min-height: 52px;
+  font-size: 18px;
+  border-radius: 14px;
+}
+
+.gf-admin .calendar-legend {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 0 0;
+  font-size: 15px;
+  color: var(--c-text-2);
+}
+
+.gf-admin .legend-dot {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  border-radius: 6px;
+}
+
+.gf-admin .legend-slot {
+  background: var(--c-accent-1);
+}
+
+.gf-admin .legend-event {
+  background: var(--c-accent-2);
+}
+
+.gf-admin .admin-day-list {
+  gap: 14px;
+}
+
+.gf-admin .admin-day-item {
+  padding: 20px 22px;
+  border: 1px solid var(--c-line);
+  border-radius: 22px;
+  background: var(--c-bg);
+}
+
+.gf-admin .admin-day-item p {
+  margin: 0 0 6px;
+}
+
+.gf-admin .admin-day-item-head {
+  margin-bottom: 8px;
+  font-size: 20px;
+}
+
+.gf-admin .admin-day-item-name {
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.gf-admin .admin-day-item-meta,
+.gf-admin .admin-day-item-notes {
+  font-size: 16px;
+  color: var(--c-text-2);
+}
+
+.gf-admin .admin-day-item-meta a,
+.gf-admin .admin-voters-modal-list a {
+  color: var(--c-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.gf-admin .admin-row-actions {
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.gf-admin .badge {
+  padding: 5px 14px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.gf-admin .badge-confirmed {
+  background: var(--c-accent-1);
+  color: var(--c-text);
+}
+
+.gf-admin .badge-event {
+  background: var(--c-accent-2);
+  color: var(--c-text);
+}
+
+.gf-admin .badge-block {
+  background: var(--c-band);
+  color: var(--c-text-2);
+}
+
+/* Tablas */
+
+.gf-admin table.data-table {
+  font-size: 16px;
+}
+
+.gf-admin table.data-table th,
+.gf-admin table.data-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--c-line);
+  vertical-align: middle;
+}
+
+.gf-admin table.data-table th {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--c-text-2);
+}
+
+.gf-admin .admin-events-history {
+  margin-top: 32px;
+}
+
+/* Modales */
+
+.gf-admin .admin-modal-overlay {
+  background: color-mix(in srgb, var(--c-text) 45%, transparent);
+}
+
+.gf-admin .admin-modal {
+  width: min(100%, 30rem);
+  padding: 32px;
+  border: none;
+  border-radius: var(--radius-card);
+  background: var(--c-surface);
+}
+
+.gf-admin .admin-voters-modal {
+  width: min(100%, 36rem);
+  max-height: min(85vh, 36rem);
+}
+
+.gf-admin .admin-modal-title {
+  font-family: var(--font-title);
+  font-weight: 600;
+  font-size: 32px;
+  line-height: 1.1;
+  margin: 0 0 12px;
+}
+
+.gf-admin .admin-modal-text {
+  font-size: 17px;
+  color: var(--c-text-2);
+}
+
+.gf-admin .admin-voters-modal-list li {
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: var(--c-bg);
+  font-size: 16px;
+}
+
+/* Notificaciones y app */
+
+.gf-admin .admin-push-status {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding: 18px 22px;
+  border-radius: 22px;
+  background: var(--c-bg);
+}
+
+.gf-admin .admin-push-status div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.gf-admin .admin-push-dot {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--c-line);
+}
+
+.gf-admin .admin-push-dot.is-on {
+  background: var(--c-primary);
+  box-shadow: 0 0 0 5px var(--c-accent-1);
+}
+
+.gf-admin .admin-push-dot.is-denied {
+  background: #b4483a;
+}
+
+.gf-admin .admin-push-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.gf-admin .admin-push-install {
+  margin-top: 32px;
+  padding-top: 28px;
+  border-top: 1px solid var(--c-line);
+}
+
+.gf-admin .admin-push-install .btn {
+  margin-bottom: 16px;
+}
+
+.gf-admin .admin-push-steps {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding-left: 22px;
+  font-size: 17px;
+  color: var(--c-text-2);
+}
+
+.gf-admin .admin-push-help {
+  margin: 20px 0 0;
+  font-size: 16px;
+  color: var(--c-text-2);
+}
+
+/* Login */
+
+.gf-admin .login-page {
+  min-height: 100vh;
+  padding: 32px var(--gutter);
+  background: var(--c-bg);
+}
+
+.gf-admin .login-card {
+  width: min(100%, 480px);
+  padding: clamp(28px, 4vw, 44px);
+  border: none;
+  border-radius: var(--radius-block);
+  background: var(--c-surface);
+  box-shadow: 0 24px 60px color-mix(in srgb, var(--c-text) 8%, transparent);
+  text-align: center;
+}
+
+.gf-admin .login-logo {
+  display: block;
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 16px;
+  object-fit: contain;
+}
+
+.gf-admin .admin-badge {
+  margin: 0 0 8px;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  color: var(--c-eyebrow);
+}
+
+.gf-admin .login-card h1 {
+  font-size: clamp(36px, 4vw, 44px);
+  margin: 0 0 10px;
+}
+
+.gf-admin .login-card .subtitle {
+  margin: 0 0 28px;
+  font-size: 17px;
+  color: var(--c-text-2);
+}
+
+.gf-admin .login-card form {
+  text-align: left;
+}
+
+.gf-admin .login-card .btn-block {
+  min-height: var(--tap);
+  margin-top: 8px;
+  font-size: var(--fs-btn);
+}
+
+.gf-admin .login-card .alert {
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.gf-admin .login-back {
+  margin: 24px 0 0;
+  font-size: 16px;
+}
+
+.gf-admin .login-back a {
+  color: var(--c-text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Panel en tablet y celular */
+
+@media (max-width: 1080px) {
+  .gf-admin .admin-calendar-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .gf-admin .admin-calendar-panel {
+    position: static;
+  }
+}
+
+@media (max-width: 900px) {
+  .gf-admin.admin-body .container {
+    width: min(100% - 32px, 1400px);
+  }
+
+  .gf-admin .admin-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 20px 0 48px;
+  }
+
+  .gf-admin .admin-header-inner {
+    gap: 14px;
+  }
+
+  .gf-admin .admin-header-toolbar {
+    justify-content: space-between;
+  }
+
+  .gf-admin .admin-mobile-menu {
+    border: none;
+    border-radius: 24px;
+    background: var(--c-surface);
+    box-shadow: none;
+  }
+
+  .gf-admin .admin-mobile-menu-trigger {
+    min-height: 64px;
+    padding: 10px 20px;
+    background: var(--c-surface);
+  }
+
+  .gf-admin .admin-mobile-menu.is-open .admin-mobile-menu-trigger {
+    background: var(--c-surface);
+    border-bottom-color: var(--c-line);
+  }
+
+  .gf-admin .admin-mobile-menu-kicker {
+    font-size: 13px;
+    color: var(--c-eyebrow);
+  }
+
+  .gf-admin .admin-mobile-menu-current {
+    font-family: var(--font-title);
+    font-size: 24px;
+  }
+
+  .gf-admin .admin-mobile-menu-list {
+    padding: 8px 10px 12px;
+    gap: 4px;
+  }
+
+  .gf-admin .admin-mobile-menu-item {
+    min-height: 56px;
+    padding: 12px 18px;
+    border-radius: 999px;
+    font-size: 17px;
+    color: var(--c-text-2);
+  }
+
+  .gf-admin .admin-mobile-menu-item.is-active {
+    background: var(--c-primary);
+    color: var(--c-on-primary);
+  }
+
+  .gf-admin .admin-card {
+    padding: 24px 18px;
+  }
+
+  .gf-admin .admin-card h2 {
+    font-size: 34px;
+  }
+
+  .gf-admin .admin-calendar-panel {
+    padding: 16px 12px;
+  }
+
+  .gf-admin .admin-form-section .btn-primary {
+    width: 100%;
+    min-height: 56px;
+  }
+
+  .gf-admin table.data-table {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 640px) {
+  .gf-admin .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .gf-admin .admin-header-identity-text {
+    display: none;
+  }
+
+  .gf-admin .admin-header-identity {
+    padding: 4px;
+  }
+
+  .gf-admin .admin-push-actions .btn {
+    width: 100%;
+  }
+
+  .gf-admin .calendar-nav button {
+    width: 48px;
+    height: 48px;
+  }
+}

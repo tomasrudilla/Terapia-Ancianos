@@ -85,15 +85,30 @@ async function fetchWithTimeout(url, options = {}) {
   }
 }
 
+function tokenExpired(token) {
+  try {
+    const payload = JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
+    return typeof payload.exp === 'number' && payload.exp * 1000 < Date.now();
+  } catch {
+    return true;
+  }
+}
+
 export function getAdminToken() {
-  return sessionStorage.getItem(ADMIN_KEY);
+  const token = localStorage.getItem(ADMIN_KEY) || sessionStorage.getItem(ADMIN_KEY);
+  if (token && tokenExpired(token)) {
+    clearAdminToken();
+    return null;
+  }
+  return token;
 }
 
 export function setAdminToken(token) {
-  sessionStorage.setItem(ADMIN_KEY, token);
+  localStorage.setItem(ADMIN_KEY, token);
 }
 
 export function clearAdminToken() {
+  localStorage.removeItem(ADMIN_KEY);
   sessionStorage.removeItem(ADMIN_KEY);
 }
 
