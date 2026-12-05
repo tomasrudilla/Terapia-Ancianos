@@ -307,6 +307,10 @@ body:has(.gf-site) {
   display: inline-flex;
   align-items: center;
   gap: 14px;
+}
+
+.gf-brand a {
+  display: inline-flex;
   text-decoration: none;
   color: var(--c-text) !important;
 }

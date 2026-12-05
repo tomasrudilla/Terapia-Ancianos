@@ -1,4 +1,5 @@
 import { Link, NavLink, useLocation } from 'react-router-dom';
+import { getAdminToken } from '../api';
 
 export function Nav() {
   const { pathname } = useLocation();
@@ -9,16 +10,20 @@ export function Nav() {
   return (
     <header className="gf-header">
       <div className="gf-container gf-header-inner">
-        <Link to="/" className="gf-brand">
-          <img
-            src="/assets/img/logo-gerontologia.png"
-            alt=""
-            className="gf-brand-logo"
-            width={64}
-            height={64}
-          />
-          <span className="gf-brand-name">Gerontología y Familia</span>
-        </Link>
+        <div className="gf-brand">
+          <Link to={getAdminToken() ? '/admin' : '/admin/login'} aria-label="Panel de administración">
+            <img
+              src="/assets/img/logo-gerontologia.png"
+              alt=""
+              className="gf-brand-logo"
+              width={64}
+              height={64}
+            />
+          </Link>
+          <Link to="/" className="gf-brand-name">
+            Gerontología y Familia
+          </Link>
+        </div>
 
         <nav className="gf-nav" aria-label="Principal">
           <Link to="/" className={linkClass(isHome)} aria-current={isHome ? 'page' : undefined}>
