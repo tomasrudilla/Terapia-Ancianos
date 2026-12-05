@@ -1,29 +1,29 @@
 const ADMIN_KEY = 'espacio_calma_admin_token';
 const API_TIMEOUT_MS = 12_000;
 const API_FALLBACK_ORIGIN = (
-  import.meta.env.VITE_API_ORIGIN || 'https://terapia-ancianos-iota.vercel.app'
+  import.meta.env.VITE_API_ORIGIN || 'https://gerontologiayfamilia.vercel.app'
 ).replace(/\/$/, '');
 
-let apiOriginPromise;
+let sameOriginApiOk;
 
 async function resolveApiOrigin() {
   if (typeof window === 'undefined') return '';
   const forced = import.meta.env.VITE_API_ORIGIN;
   if (forced) return forced.replace(/\/$/, '');
 
-  if (apiOriginPromise) return apiOriginPromise;
+  if (sameOriginApiOk) return '';
 
-  apiOriginPromise = (async () => {
-    try {
-      const res = await fetchWithTimeout('/api/slots?month=2099-01');
-      if (res.ok) return '';
-    } catch {
-      /* same-origin API no disponible */
+  try {
+    const res = await fetchWithTimeout('/api/slots?month=2099-01');
+    if (res.ok) {
+      sameOriginApiOk = true;
+      return '';
     }
-    return API_FALLBACK_ORIGIN;
-  })();
+  } catch {
+    /* same-origin API no disponible */
+  }
 
-  return apiOriginPromise;
+  return API_FALLBACK_ORIGIN;
 }
 
 function apiUrl(path) {

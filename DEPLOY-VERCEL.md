@@ -53,6 +53,10 @@ git push -u origin main
 
 Plantilla completa: **`.env.example`** en la raíz del repo.
 
+**Correo:** `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM` y `BOOKING_NOTIFY_EMAIL` deben usar **`gerontologiayfamilia.ar@gmail.com`** (contraseña de aplicación de esa cuenta). Repetí las mismas variables en **cada proyecto de Vercel** que exponga `/api` (p. ej. `gerontologiayfamilia` y `terapia-ancianos-iota` si sigue en uso).
+
+Comprobación tras el deploy: `GET /api/health` → `smtpAccountOk`, `notifyEmailOk` y `mailFromOk` en `true`.
+
 6. **Deploy**.
 
 URLs:

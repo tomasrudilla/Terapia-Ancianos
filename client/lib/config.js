@@ -1,6 +1,8 @@
 export const APP_NAME = 'Gerontología y Familia';
-/** Avisos internos (reservas/votos) si falta BOOKING_NOTIFY_EMAIL en el entorno */
-export const SITE_NOTIFY_EMAIL = 'gerontologiayfamilia.ar@gmail.com';
+/** Cuenta Gmail del proyecto (SMTP + avisos). Debe coincidir con Vercel en cada deploy con /api */
+export const SITE_MAIL_ACCOUNT = 'gerontologiayfamilia.ar@gmail.com';
+export const SITE_NOTIFY_EMAIL = SITE_MAIL_ACCOUNT;
+export const SITE_MAIL_FROM = `Gerontología y Familia <${SITE_MAIL_ACCOUNT}>`;
 export const WORK_DAYS = [1, 2, 3, 4, 5];
 export const WORK_START = '09:00';
 export const WORK_END = '18:00';
