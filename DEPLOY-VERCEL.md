@@ -49,7 +49,7 @@ git push -u origin main
 | `MAIL_FROM` | `Gerontología y Familia <correo@dominio.com>` |
 | `BOOKING_NOTIFY_EMAIL` | Aviso de nueva reserva / voto |
 | `ALLOWED_ORIGINS` | Dominios del sitio + previews Vercel + localhost (ver `.env.example`) |
-| `VITE_API_ORIGIN` | Opcional (tipo **plain**, no secret): URL del deploy con `/api` si el dominio propio no la expone |
+| `VITE_API_ORIGIN` | **No recomendado** si `/api` ya funciona en tu dominio. No uses proyectos viejos borrados. |
 
 Plantilla completa: **`.env.example`** en la raíz del repo.
 

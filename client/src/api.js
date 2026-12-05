@@ -1,8 +1,23 @@
 const ADMIN_KEY = 'espacio_calma_admin_token';
 const API_TIMEOUT_MS = 12_000;
-const API_FALLBACK_ORIGIN = (
-  import.meta.env.VITE_API_ORIGIN || 'https://gerontologiayfamilia.vercel.app'
-).replace(/\/$/, '');
+const DEFAULT_FALLBACK_ORIGIN = 'https://gerontologiayfamilia.vercel.app';
+
+function normalizeOrigin(origin) {
+  return String(origin || '')
+    .trim()
+    .replace(/\/$/, '');
+}
+
+function isRetiredApiOrigin(origin) {
+  const o = normalizeOrigin(origin).toLowerCase();
+  return !o || o.includes('terapia-ancianos-iota');
+}
+
+function configuredFallbackOrigin() {
+  const fromEnv = normalizeOrigin(import.meta.env.VITE_API_ORIGIN);
+  if (fromEnv && !isRetiredApiOrigin(fromEnv)) return fromEnv;
+  return DEFAULT_FALLBACK_ORIGIN;
+}
 
 let sameOriginApiOk;
 
@@ -12,17 +27,29 @@ function forceSameOriginApi() {
   return (
     host === 'gerontologiayfamilia.com' ||
     host === 'www.gerontologiayfamilia.com' ||
-    host === 'gerontologiayfamilia.vercel.app' ||
+    host.endsWith('.vercel.app') ||
     host === 'localhost'
   );
 }
 
+function apiConnectionMessage() {
+  if (typeof window !== 'undefined' && forceSameOriginApi() && window.location.hostname !== 'localhost') {
+    return (
+      'No hay conexión con la API en este sitio. ' +
+      'En Vercel revisá DATABASE_URL y que el Root Directory sea la raíz del repo (no solo client). ' +
+      'Si existe la variable VITE_API_ORIGIN apuntando a un proyecto borrado, eliminála y hacé Redeploy.'
+    );
+  }
+  return 'No hay conexión con la API. En local: npm run dev:local en la raíz del repo (puerto 3001) con DATABASE_URL en .env.';
+}
+
 async function resolveApiOrigin() {
   if (typeof window === 'undefined') return '';
-  const forced = import.meta.env.VITE_API_ORIGIN;
-  if (forced) return forced.replace(/\/$/, '');
 
   if (forceSameOriginApi() || sameOriginApiOk) return '';
+
+  const forced = normalizeOrigin(import.meta.env.VITE_API_ORIGIN);
+  if (forced && !isRetiredApiOrigin(forced)) return forced;
 
   try {
     const res = await fetchWithTimeout('/api/slots?month=2099-01');
@@ -34,7 +61,7 @@ async function resolveApiOrigin() {
     /* same-origin API no disponible */
   }
 
-  return API_FALLBACK_ORIGIN;
+  return configuredFallbackOrigin();
 }
 
 function apiUrl(path) {
@@ -100,9 +127,7 @@ export async function apiGet(path) {
   try {
     res = await fetchWithTimeout(url);
   } catch {
-    throw new Error(
-      'No hay conexión con la API. En local: npx vercel dev --listen 3001 y DATABASE_URL en .env',
-    );
+    throw new Error(apiConnectionMessage());
   }
   return parseApiResponse(res);
 }
@@ -116,9 +141,7 @@ export async function apiGetAdmin(path) {
       headers: token ? { Authorization: `Bearer ${token}` } : {},
     });
   } catch {
-    throw new Error(
-      'No hay conexión con la API. En local: npx vercel dev --listen 3001 y DATABASE_URL en .env',
-    );
+    throw new Error(apiConnectionMessage());
   }
   return parseApiResponse(res);
 }
@@ -134,9 +157,7 @@ export async function apiPost(path, body, admin = false) {
   try {
     res = await fetchWithTimeout(url, { method: 'POST', headers, body: JSON.stringify(body) });
   } catch {
-    throw new Error(
-      'No hay conexión con la API. En local: npx vercel dev --listen 3001 y DATABASE_URL en .env',
-    );
+    throw new Error(apiConnectionMessage());
   }
   return parseApiResponse(res);
 }
