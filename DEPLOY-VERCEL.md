@@ -38,15 +38,20 @@ git push -u origin main
 | Variable | Valor |
 |----------|--------|
 | `DATABASE_URL` | Connection string de Neon |
-| `ADMIN_USER` | `admin` |
-| `ADMIN_PASS` | contraseña fuerte |
-| `ADMIN_JWT_SECRET` | texto largo aleatorio (opcional) |
-| `SMTP_HOST` | p. ej. `smtp.gmail.com` |
-| `SMTP_PORT` | `587` (Gmail) |
-| `SMTP_USER` | Cuenta que envía (p. ej. Gmail) |
-| `SMTP_PASS` | Contraseña de aplicación (no la clave normal de Gmail) |
-| `MAIL_FROM` | Opcional: `Gerontología y Familia <tu@gmail.com>` |
-| `BOOKING_NOTIFY_EMAIL` | Aviso de nueva reserva (p. ej. `tomasrudilla@gmail.com`) |
+| `POSTGRES_URL` | Solo si Vercel/Neon la provee; si no, usá `DATABASE_URL` |
+| `ADMIN_USER` | Usuario del panel admin |
+| `ADMIN_PASS` | Contraseña fuerte |
+| `ADMIN_JWT_SECRET` | Texto largo aleatorio (recomendado en producción) |
+| `SMTP_HOST` | p. ej. `smtp.gmail.com` o SMTP de DonWeb |
+| `SMTP_PORT` | `587` (típico) |
+| `SMTP_USER` | Cuenta que envía |
+| `SMTP_PASS` | Contraseña de aplicación / SMTP |
+| `MAIL_FROM` | `Gerontología y Familia <correo@dominio.com>` |
+| `BOOKING_NOTIFY_EMAIL` | Aviso de nueva reserva / voto |
+| `ALLOWED_ORIGINS` | Dominios del sitio + previews Vercel + localhost (ver `.env.example`) |
+| `VITE_API_ORIGIN` | Opcional (tipo **plain**, no secret): URL del deploy con `/api` si el dominio propio no la expone |
+
+Plantilla completa: **`.env.example`** en la raíz del repo.
 
 6. **Deploy**.
 
