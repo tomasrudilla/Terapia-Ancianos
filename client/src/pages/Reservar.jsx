@@ -22,7 +22,7 @@ function BookingSuccessModal({ message, detail, onClose }) {
         <p className="admin-modal-text">{message}</p>
         {detail ? <p className="booking-success-detail">{detail}</p> : null}
         <div className="admin-modal-actions">
-          <button type="button" className="btn btn-primary" onClick={onClose}>
+          <button type="button" className="gf-btn gf-btn-primary" onClick={onClose}>
             Entendido
           </button>
         </div>
@@ -31,11 +31,26 @@ function BookingSuccessModal({ message, detail, onClose }) {
   );
 }
 
-function fmtDisplay(dateStr, timeStr) {
+const WHATSAPP_URL = 'https://wa.me/541140224577';
+
+function fmtDay(dateStr) {
   const [y, m, day] = dateStr.split('-').map(Number);
   const dt = new Date(y, m - 1, day);
-  const label = dt.toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'long' });
-  return `${label} · ${timeStr} hs`;
+  const weekday = dt.toLocaleDateString('es-AR', { weekday: 'long' });
+  const month = dt.toLocaleDateString('es-AR', { month: 'long' });
+  return `${weekday.charAt(0).toUpperCase()}${weekday.slice(1)} ${day} de ${month}`;
+}
+
+function fmtDisplay(dateStr, timeStr) {
+  return `${fmtDay(dateStr)} · ${timeStr} h`;
+}
+
+function StepNumber({ n }) {
+  return (
+    <span className="gf-step" aria-hidden="true">
+      {n}
+    </span>
+  );
 }
 
 export function Reservar() {
@@ -132,57 +147,59 @@ export function Reservar() {
 
   return (
     <main>
-      <div className="page-hero container">
-        <h1>Reserva de sesión individual online</h1>
-        <p>Elegí un día y horario disponible. La sesión dura 60 minutos.</p>
-      </div>
+      <section className="gf-page-hero gf-page-hero-compact">
+        <div className="gf-container">
+          <h1 className="gf-page-title">Reservá tu sesión</h1>
+          <p className="gf-lead">Individual · online · 60 minutos</p>
+        </div>
+      </section>
 
-      <div className="container booking-layout">
-        <div className="calendar-panel">
-          {alert?.type === 'error' && <div className="alert alert-error">{alert.msg}</div>}
-          <MonthCalendar
-            view={view}
-            onPrev={() => setView(new Date(view.getFullYear(), view.getMonth() - 1, 1))}
-            onNext={() => setView(new Date(view.getFullYear(), view.getMonth() + 1, 1))}
-            daysWithSlots={daysWithSlots}
-            daysWithEvents={daysWithEvents}
-            selectedDate={selectedDate}
-            onSelectDate={selectDate}
-          />
-          <p className="calendar-legend">
-            <span className="legend-dot legend-slot" /> Turno individual
-            <span className="legend-dot legend-event" /> Evento grupal (sin turno individual)
-          </p>
+      <div className="gf-container gf-booking">
+        <div className="gf-booking-main">
+          <section className="gf-panel gf-calendar" aria-label="Paso 1: elegí el día">
+            {alert?.type === 'error' && !selectedTime && <div className="gf-alert">{alert.msg}</div>}
+            <MonthCalendar
+              leading={<StepNumber n={1} />}
+              view={view}
+              onPrev={() => setView(new Date(view.getFullYear(), view.getMonth() - 1, 1))}
+              onNext={() => setView(new Date(view.getFullYear(), view.getMonth() + 1, 1))}
+              daysWithSlots={daysWithSlots}
+              daysWithEvents={daysWithEvents}
+              selectedDate={selectedDate}
+              onSelectDate={selectDate}
+            />
+            <p className="gf-legend">
+              <span className="gf-legend-item">
+                <span className="gf-legend-swatch gf-bg-accent-1" aria-hidden="true" /> Turno disponible
+              </span>
+              <span className="gf-legend-item">
+                <span className="gf-legend-swatch gf-bg-accent-2" aria-hidden="true" /> Evento grupal
+              </span>
+            </p>
+          </section>
 
-          {events.length > 0 && (
-            <div className="slots-section">
-              <h3>Eventos grupales este día</h3>
-              <div className="events-list">
-                {events.map((ev) => (
-                  <EventCard key={ev.id} event={ev} selectable={false} />
-                ))}
-              </div>
-            </div>
-          )}
-
-          <div className="slots-section">
-            <h3>Horarios para sesión individual</h3>
-            {!selectedDate && <p className="empty-slots">Seleccioná una fecha en el calendario.</p>}
-            {selectedDate && loading && <p className="empty-slots">Cargando…</p>}
+          <section className="gf-panel" aria-label="Paso 2: elegí el horario">
+            <h2 className="gf-panel-title">
+              <StepNumber n={2} /> Elegí el horario
+            </h2>
+            {!selectedDate && <p className="gf-muted">Seleccioná una fecha en el calendario.</p>}
+            {selectedDate && <p className="gf-muted gf-slot-day">{fmtDay(selectedDate)}</p>}
+            {selectedDate && loading && <p className="gf-muted">Cargando…</p>}
             {selectedDate && !loading && slots.length === 0 && (
-              <p className="empty-slots">
+              <p className="gf-muted">
                 {events.length > 0
                   ? 'No quedan turnos individuales libres este día (solo eventos grupales).'
                   : 'No hay horarios disponibles este día.'}
               </p>
             )}
             {slots.length > 0 && (
-              <div className="slots-grid">
+              <div className="gf-slots">
                 {slots.map((time) => (
                   <button
                     key={time}
                     type="button"
-                    className={`slot-btn${selectedTime === time ? ' selected' : ''}`}
+                    className={`gf-slot${selectedTime === time ? ' is-selected' : ''}`}
+                    aria-pressed={selectedTime === time}
                     onClick={() => setSelectedTime(time)}
                   >
                     {time}
@@ -190,53 +207,66 @@ export function Reservar() {
                 ))}
               </div>
             )}
-          </div>
+
+            {events.length > 0 && (
+              <div className="gf-day-events">
+                <h3 className="gf-day-events-title">Eventos grupales este día</h3>
+                {events.map((ev) => (
+                  <EventCard key={ev.id} event={ev} selectable={false} />
+                ))}
+              </div>
+            )}
+          </section>
         </div>
 
-        <aside className="form-panel">
-          <h3>Tus datos</h3>
-          {alert?.type === 'error' && <div className="alert alert-error">{alert.msg}</div>}
-          <div className="form-summary">
-            <strong>Fecha y hora</strong>
-            <span>
-              {selectedDate && selectedTime
-                ? fmtDisplay(selectedDate, selectedTime)
-                : 'Aún no elegiste horario'}
+        <aside className="gf-panel gf-booking-form" aria-label="Paso 3: tus datos">
+          <h2 className="gf-panel-title">
+            <StepNumber n={3} /> Tus datos
+          </h2>
+          <div className="gf-summary">
+            <span className="gf-summary-label">Tu turno</span>
+            <span className="gf-summary-value">
+              {selectedDate && selectedTime ? fmtDisplay(selectedDate, selectedTime) : 'Aún no elegiste horario'}
             </span>
           </div>
-          <form onSubmit={submit}>
-            <div className="form-group">
-              <label htmlFor="client_name">Nombre completo *</label>
+          {alert?.type === 'error' && selectedTime && <div className="gf-alert">{alert.msg}</div>}
+          <form onSubmit={submit} className="gf-form">
+            <div className="gf-field">
+              <label htmlFor="client_name">Nombre completo</label>
               <input
                 id="client_name"
                 required
+                autoComplete="name"
                 disabled={submitting}
                 value={form.client_name}
                 onChange={(e) => setForm({ ...form, client_name: e.target.value })}
               />
             </div>
-            <div className="form-group">
-              <label htmlFor="client_email">Email *</label>
+            <div className="gf-field">
+              <label htmlFor="client_email">Email</label>
               <input
                 id="client_email"
                 type="email"
                 required
+                autoComplete="email"
                 disabled={submitting}
                 value={form.client_email}
                 onChange={(e) => setForm({ ...form, client_email: e.target.value })}
               />
             </div>
-            <div className="form-group">
+            <div className="gf-field">
               <label htmlFor="client_phone">Teléfono</label>
               <input
                 id="client_phone"
+                type="tel"
+                autoComplete="tel"
                 disabled={submitting}
                 value={form.client_phone}
                 onChange={(e) => setForm({ ...form, client_phone: e.target.value })}
               />
             </div>
-            <div className="form-group">
-              <label htmlFor="notes">Motivo o comentario (opcional)</label>
+            <div className="gf-field">
+              <label htmlFor="notes">Contame brevemente qué te pasa (opcional)</label>
               <textarea
                 id="notes"
                 rows={3}
@@ -246,7 +276,7 @@ export function Reservar() {
               />
             </div>
             <ProcessingButton
-              className="btn btn-primary btn-block"
+              className="gf-btn gf-btn-primary gf-btn-block"
               disabled={!selectedTime}
               processing={submitting}
               processingLabel="Confirmando reserva…"
@@ -254,6 +284,9 @@ export function Reservar() {
               Confirmar reserva
             </ProcessingButton>
           </form>
+          <a className="gf-text-link" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+            ¿Dudas? Escribime por WhatsApp
+          </a>
         </aside>
       </div>
 

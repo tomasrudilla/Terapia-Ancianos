@@ -19,6 +19,7 @@ export function MonthCalendar({
   onSelectDate,
   eventsOnly = false,
   adminMode = false,
+  leading = null,
 }) {
   const year = view.getFullYear();
   const month = view.getMonth();
@@ -67,6 +68,7 @@ export function MonthCalendar({
   return (
     <>
       <div className="calendar-header">
+        {leading}
         <h2 id="cal-month-label">
           {MONTH_NAMES[month]} {year}
         </h2>

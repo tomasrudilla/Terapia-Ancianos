@@ -31,7 +31,7 @@ export const experiencias = [
   },
   {
     slug: 'adriana-esther',
-    author: 'Adriana, hija de Esther 💖',
+    author: 'Adriana, hija de Esther',
     text: `Romina fue mucho más que una acompañante terapéutica de mi Mamá. Con el tiempo construimos un vínculo muy especial, basado en el cariño, la confianza y el respeto. Me brindó contención en momentos difíciles, me acompañó desde el corazón y me dio herramientas que me ayudaron a transitar situaciones complejas con más fortaleza y serenidad.
 
 Su calidad humana, su sensibilidad y su manera de estar presente dejaron una huella enorme en mi vida.
@@ -47,6 +47,5 @@ Ella es una de esas personas.`,
     text: `Los logros obtenidos con mi mamá superan los objetivos planteados con tu trabajo. Realizás mucho más que estimulación cognitiva y física. Acompañás desde la reflexión y, sobre todo, desde la diversión y la alegría.
 
 Asistís a tu acompañante y también a su familia, de una manera comprometida y con amor. Gracias, Romi. Sin vos sería imposible para nosotros.`,
-    footer: '❤️ 🫶🏻 👑',
   },
 ];
