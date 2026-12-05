@@ -6,12 +6,23 @@ const API_FALLBACK_ORIGIN = (
 
 let sameOriginApiOk;
 
+function forceSameOriginApi() {
+  if (typeof window === 'undefined') return false;
+  const host = window.location.hostname.toLowerCase();
+  return (
+    host === 'gerontologiayfamilia.com' ||
+    host === 'www.gerontologiayfamilia.com' ||
+    host === 'gerontologiayfamilia.vercel.app' ||
+    host === 'localhost'
+  );
+}
+
 async function resolveApiOrigin() {
   if (typeof window === 'undefined') return '';
   const forced = import.meta.env.VITE_API_ORIGIN;
   if (forced) return forced.replace(/\/$/, '');
 
-  if (sameOriginApiOk) return '';
+  if (forceSameOriginApi() || sameOriginApiOk) return '';
 
   try {
     const res = await fetchWithTimeout('/api/slots?month=2099-01');

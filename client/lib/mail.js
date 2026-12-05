@@ -83,44 +83,86 @@ function mailMisconfiguredReason() {
 
 let transporterPromise = null;
 
+function smtpAuth() {
+  return {
+    user: String(process.env.SMTP_USER || SITE_MAIL_ACCOUNT).trim(),
+    pass: String(process.env.SMTP_PASS || '')
+      .trim()
+      .replace(/\s/g, ''),
+  };
+}
+
+function createTransporter() {
+  const port = Number(process.env.SMTP_PORT || 587);
+  const secure = port === 465;
+  return nodemailer.createTransport({
+    host: process.env.SMTP_HOST || 'smtp.gmail.com',
+    port,
+    secure,
+    requireTLS: !secure,
+    auth: smtpAuth(),
+    connectionTimeout: 15_000,
+    greetingTimeout: 15_000,
+    socketTimeout: 20_000,
+  });
+}
+
 function getTransporter() {
   if (!getMailStatus().ready) return null;
   if (!transporterPromise) {
-    const port = Number(process.env.SMTP_PORT || 587);
-    transporterPromise = nodemailer.createTransport({
-      host: process.env.SMTP_HOST || 'smtp.gmail.com',
-      port,
-      secure: port === 465,
-      auth: {
-        user: SITE_MAIL_ACCOUNT,
-        pass: process.env.SMTP_PASS,
-      },
-    });
+    transporterPromise = createTransporter();
   }
   return transporterPromise;
+}
+
+/** Prueba login SMTP (sin enviar correo). */
+export async function verifySmtp() {
+  const status = getMailStatus();
+  if (!status.ready) {
+    return { ok: false, error: status.message };
+  }
+  try {
+    const transport = createTransporter();
+    await transport.verify();
+    transporterPromise = transport;
+    return { ok: true };
+  } catch (err) {
+    transporterPromise = null;
+    const msg = err?.message || String(err);
+    console.error('[mail] verify', msg);
+    return { ok: false, error: msg };
+  }
 }
 
 export async function sendEmail({ to, subject, html, text }) {
   const misconfigured = mailMisconfiguredReason();
   if (misconfigured) {
     console.error('[mail]', misconfigured, '— no se envió:', subject, '→', to);
-    return { ok: false, skipped: true, misconfigured: true };
+    return { ok: false, skipped: true, misconfigured: true, error: misconfigured };
   }
 
   const transport = getTransporter();
   if (!transport) {
-    console.warn('[mail] SMTP no configurado (SMTP_USER / SMTP_PASS); no se envió:', subject, '→', to);
-    return { ok: false, skipped: true };
+    const msg = 'Transporte SMTP no disponible';
+    console.warn('[mail]', msg, subject, '→', to);
+    return { ok: false, skipped: true, error: msg };
   }
 
-  await transport.sendMail({
-    from: mailFromAddress(),
-    to: Array.isArray(to) ? to.join(', ') : to,
-    subject,
-    text,
-    html,
-  });
-  return { ok: true };
+  try {
+    await transport.sendMail({
+      from: mailFromAddress(),
+      to: Array.isArray(to) ? to.join(', ') : to,
+      subject,
+      text,
+      html,
+    });
+    return { ok: true };
+  } catch (err) {
+    transporterPromise = null;
+    const msg = err?.message || String(err);
+    console.error('[mail] sendMail', msg, '→', to);
+    return { ok: false, error: msg };
+  }
 }
 
 function fmtBookingDate(dateStr) {
@@ -138,11 +180,10 @@ async function sendEmailPair(clientPayload, adminPayload) {
   const adminResult = await sendEmail(adminPayload);
   const ok = Boolean(clientResult.ok && adminResult.ok);
   const reason =
-    clientResult.misconfigured || adminResult.misconfigured
-      ? mailMisconfiguredReason()
-      : !clientResult.ok || !adminResult.ok
-        ? 'No se pudo enviar uno o ambos correos (revisá SMTP_PASS y /api/health).'
-        : null;
+    clientResult.error ||
+    adminResult.error ||
+    mailMisconfiguredReason() ||
+    (!ok ? 'No se pudo enviar uno o ambos correos.' : null);
   return { ok, reason };
 }
 
