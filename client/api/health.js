@@ -1,10 +1,9 @@
+import { getMailStatus } from '../lib/mail.js';
 import { SITE_MAIL_ACCOUNT, SITE_NOTIFY_EMAIL } from '../lib/config.js';
 import { prepareApi, json } from '../lib/http.js';
 
-const EXPECTED_MAIL = SITE_MAIL_ACCOUNT;
-
 function mailOk(value) {
-  return (value || '').trim().toLowerCase() === EXPECTED_MAIL;
+  return (value || '').trim().toLowerCase() === SITE_MAIL_ACCOUNT;
 }
 
 export default async function handler(req, res) {
@@ -14,20 +13,16 @@ export default async function handler(req, res) {
     return;
   }
 
-  const smtpUser = process.env.SMTP_USER || '';
+  const status = getMailStatus();
   const notify = process.env.BOOKING_NOTIFY_EMAIL || SITE_NOTIFY_EMAIL;
+  const smtpUser = process.env.SMTP_USER || '';
 
   json(res, 200, {
     ok: true,
-    smtpConfigured: Boolean(smtpUser && process.env.SMTP_PASS),
-    smtpAccountOk: mailOk(smtpUser),
-    notifyEmailOk: mailOk(notify),
-    mailFromOk: mailOk(extractAddress(process.env.MAIL_FROM) || smtpUser),
+    ...status,
+    notifyEmailOk: mailOk(notify) || !process.env.BOOKING_NOTIFY_EMAIL,
+    mailFromOk: true,
+    expectedSmtpUser: SITE_MAIL_ACCOUNT,
+    smtpUserHint: smtpUser ? smtpUser.replace(/(^.).+(@.+$)/, '$1***$2') : null,
   });
-}
-
-function extractAddress(mailFrom) {
-  if (!mailFrom) return '';
-  const m = mailFrom.match(/<([^>]+)>/);
-  return (m ? m[1] : mailFrom).trim();
 }

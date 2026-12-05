@@ -42,8 +42,9 @@ export default async function handler(req, res) {
         return;
       }
 
+      let mailResult = { ok: true };
       try {
-        await sendBookingConfirmationEmails({
+        mailResult = await sendBookingConfirmationEmails({
           booking_date: date,
           booking_time: time,
           client_name,
@@ -53,11 +54,18 @@ export default async function handler(req, res) {
         });
       } catch (mailErr) {
         console.error('[book] email', mailErr);
+        mailResult = { ok: false, reason: mailErr.message };
+      }
+      if (!mailResult.ok) {
+        console.error('[book] email skipped:', mailResult.reason);
       }
 
       json(res, 200, {
         ok: true,
-        message: '¡Reserva confirmada! Te enviamos la confirmación por email.',
+        message: mailResult.ok
+          ? '¡Reserva confirmada! Te enviamos la confirmación por email.'
+          : '¡Reserva confirmada! (El correo no se pudo enviar; revisá la configuración SMTP del servidor.)',
+        emailSent: mailResult.ok,
         booking: { date, time, name: client_name },
       });
     });
