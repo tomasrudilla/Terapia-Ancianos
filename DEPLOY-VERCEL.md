@@ -42,7 +42,7 @@ git push -u origin main
 | `ADMIN_USER` | Usuario del panel admin |
 | `ADMIN_PASS` | Contraseña fuerte |
 | `ADMIN_JWT_SECRET` | Texto largo aleatorio (recomendado en producción) |
-| `SMTP_HOST` | p. ej. `smtp.gmail.com` o SMTP de DonWeb |
+| `SMTP_HOST` | `smtp.gmail.com` (cuenta `gerontologiayfamilia.ar@gmail.com` + contraseña de aplicación) |
 | `SMTP_PORT` | `587` (típico) |
 | `SMTP_USER` | Cuenta que envía |
 | `SMTP_PASS` | Contraseña de aplicación / SMTP |
